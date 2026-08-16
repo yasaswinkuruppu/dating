@@ -1,0 +1,650 @@
+/* ==========================================================================
+   DATE PROPOSAL APPLICATION - STYLESHEET
+   Aesthetic: Soft, Minimalist, Romantic Glassmorphism with Pastel Pink Accents
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --bg-gradient-start: #FFF0F5;
+  --bg-gradient-mid: #FDE2E4;
+  --bg-gradient-end: #FFF5F7;
+  
+  --primary-pink: #FF477E;
+  --primary-pink-hover: #FF1493;
+  --primary-gradient: linear-gradient(135deg, #FF5E8E 0%, #FF1493 100%);
+  --primary-glow: rgba(255, 20, 147, 0.35);
+  
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(255, 255, 255, 0.95);
+  --card-shadow: 0 20px 50px rgba(230, 100, 140, 0.18);
+  
+  --text-main: #3D232A;
+  --text-muted: #8C6A75;
+  --text-light: #B595A1;
+  
+  --no-btn-bg: #EFE4E8;
+  --no-btn-text: #7A5C68;
+  --no-btn-border: rgba(210, 185, 195, 0.5);
+  
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-cursive: 'Dancing Script', cursive;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Base & Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+  color: var(--text-main);
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid) 50%, var(--bg-gradient-end) 100%);
+  background-attachment: fixed;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Background Animated Blobs */
+.bg-blobs {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.6;
+  animation: floatBlob 18s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+  top: -10%;
+  left: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: #FFC0CB;
+  animation-duration: 22s;
+}
+
+.blob-2 {
+  bottom: -15%;
+  right: -10%;
+  width: 55vw;
+  height: 55vw;
+  background: #FFE4E1;
+  animation-duration: 18s;
+  animation-delay: -5s;
+}
+
+.blob-3 {
+  top: 40%;
+  left: 30%;
+  width: 35vw;
+  height: 35vw;
+  background: #FFD1DC;
+  animation-duration: 25s;
+  animation-delay: -10s;
+}
+
+@keyframes floatBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, 40px) scale(1.1); }
+  100% { transform: translate(-40px, 80px) scale(0.95); }
+}
+
+/* Particle Canvas */
+#particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Container & Layout */
+.app-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 540px;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Cards (Glassmorphism) */
+.glass-card {
+  width: 100%;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  text-align: center;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  position: relative;
+}
+
+.card-hidden {
+  display: none !important;
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+}
+
+.card-visible {
+  display: block;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: cardFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Image Container & Styling */
+.image-wrapper {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  margin: 0 auto 28px;
+  border-radius: 50%;
+  padding: 8px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 182, 193, 0.5));
+  box-shadow: 0 12px 35px rgba(255, 105, 180, 0.25);
+  animation: pulseGlow 3s ease-in-out infinite alternate;
+}
+
+.pug-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.image-wrapper:hover .pug-img {
+  transform: scale(1.04);
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2); }
+  100% { box-shadow: 0 15px 45px rgba(255, 71, 126, 0.4); }
+}
+
+/* Hearts badge decoration on image */
+.heart-badge {
+  position: absolute;
+  bottom: 4px;
+  right: 8px;
+  background: #FFF;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  animation: heartBounce 2s ease-in-out infinite;
+}
+
+@keyframes heartBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.15); }
+}
+
+/* Typography */
+.subtitle-badge {
+  display: inline-block;
+  font-family: var(--font-cursive);
+  font-size: 1.35rem;
+  color: var(--primary-pink);
+  margin-bottom: 8px;
+}
+
+.main-title {
+  font-family: var(--font-heading);
+  font-size: 1.95rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--text-main);
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.sub-text {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  line-height: 1.5;
+}
+
+/* Interactive Buttons Layout */
+.buttons-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  min-height: 70px;
+  width: 100%;
+}
+
+/* YES Button */
+.btn-yes {
+  background: var(--primary-gradient);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 16px 42px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px var(--primary-glow);
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.btn-yes:hover {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 15px 35px rgba(255, 20, 147, 0.5);
+}
+
+.btn-yes:active {
+  transform: scale(0.98);
+}
+
+/* NO Button */
+.btn-no {
+  background: var(--no-btn-bg);
+  color: var(--no-btn-text);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px 28px;
+  border: 1px solid var(--no-btn-border);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  white-space: nowrap;
+  user-select: none;
+  z-index: 99;
+}
+
+.btn-no-dodging {
+  position: fixed !important;
+  transition: top 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), left 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.15s ease !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Date Planner Form (Screen 2) */
+.planner-header {
+  margin-bottom: 24px;
+}
+
+.form-group {
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+/* Quick Choice Chips */
+.chips-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.chip {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(220, 190, 200, 0.6);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chip:hover {
+  border-color: var(--primary-pink);
+  color: var(--primary-pink);
+  background: #FFF;
+}
+
+.chip.active {
+  background: var(--primary-pink);
+  color: #FFF;
+  border-color: var(--primary-pink);
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+/* Custom Styled Input Controls */
+.custom-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(220, 190, 200, 0.6);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.custom-input:focus {
+  border-color: var(--primary-pink);
+  box-shadow: 0 0 0 3px rgba(255, 71, 126, 0.15);
+  background: #FFF;
+}
+
+/* Visual Choice Cards (Cuisines & Activities) */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.option-card {
+  padding: 14px 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid rgba(230, 210, 220, 0.5);
+  border-radius: var(--radius-md);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.option-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 71, 126, 0.5);
+  box-shadow: 0 6px 18px rgba(255, 71, 126, 0.12);
+}
+
+.option-card.selected {
+  border-color: var(--primary-pink);
+  background: #FFF5F8;
+  box-shadow: 0 6px 20px rgba(255, 71, 126, 0.2);
+}
+
+.option-icon {
+  font-size: 1.6rem;
+}
+
+.option-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.option-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Confirm Button */
+.btn-submit {
+  width: 100%;
+  margin-top: 10px;
+  padding: 16px;
+  font-size: 1.1rem;
+}
+
+/* Modal Ticket Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(40, 20, 30, 0.55);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Ticket Design */
+.ticket-card {
+  background: #FFF;
+  width: 100%;
+  max-width: 440px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  position: relative;
+  animation: ticketPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes ticketPop {
+  from { transform: scale(0.8) translateY(30px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.ticket-header {
+  background: var(--primary-gradient);
+  color: #FFF;
+  padding: 24px;
+  text-align: center;
+  position: relative;
+}
+
+.ticket-header h2 {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.ticket-header p {
+  font-family: var(--font-cursive);
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+.ticket-divider {
+  height: 20px;
+  background: #FFF;
+  position: relative;
+  margin-top: -10px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+
+.ticket-divider::before, .ticket-divider::after {
+  content: '';
+  width: 24px;
+  height: 24px;
+  background: rgba(40, 20, 30, 0.55);
+  border-radius: 50%;
+  position: absolute;
+  top: -12px;
+}
+
+.ticket-divider::before { left: -12px; }
+.ticket-divider::after { right: -12px; }
+
+.ticket-body {
+  padding: 24px;
+}
+
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(220, 200, 210, 0.7);
+}
+
+.ticket-row:last-child {
+  border-bottom: none;
+}
+
+.ticket-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ticket-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-align: right;
+}
+
+.ticket-footer {
+  padding: 20px 24px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-share {
+  width: 100%;
+  background: #25D366;
+  color: #FFF;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 14px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-share:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(37, 211, 102, 0.4);
+}
+
+.btn-close-ticket {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 6px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+  .glass-card {
+    padding: 30px 20px;
+  }
+  
+  .image-wrapper {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 20px;
+  }
+  
+  .main-title {
+    font-size: 1.6rem;
+  }
+  
+  .buttons-container {
+    gap: 12px;
+  }
+  
+  .btn-yes {
+    padding: 14px 32px;
+    font-size: 1.1rem;
+  }
+  
+  .btn-no {
+    padding: 10px 22px;
+    font-size: 0.9rem;
+  }
+  
+  .options-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+}

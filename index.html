@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Will You Go On A Date With Me? 🌸</title>
+  <meta name="description" content="A cute, interactive romantic date invitation crafted with love.">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐶</text></svg>">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Ambient Background Blobs -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Particle & Confetti Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- SCREEN 1: PROPOSAL CARD -->
+    <article id="proposal-card" class="glass-card card-visible">
+      
+      <!-- Cute Pug Image -->
+      <div class="image-wrapper">
+        <img src="assets/images/pug_asking.png" alt="Cute pug puppy asking for a date" class="pug-img">
+        <div class="heart-badge" aria-hidden="true">💖</div>
+      </div>
+
+      <!-- Main Headline -->
+      <span class="subtitle-badge">Hey Beautiful... ✨</span>
+      <h1 class="main-title">🌸 Will you go on a date with me? 🌸</h1>
+      <p class="sub-text">I promise delicious food, great laughs, and the best memories! 🐶💕</p>
+
+      <!-- Interactive Buttons -->
+      <div class="buttons-container">
+        <button id="btn-yes" class="btn-yes" type="button">
+          YES ♥
+        </button>
+        <button id="btn-no" class="btn-no" type="button">
+          no
+        </button>
+      </div>
+
+    </article>
+
+
+    <!-- SCREEN 2: SUCCESS & DATE PLANNER CARD -->
+    <article id="planner-card" class="glass-card card-hidden">
+      
+      <div class="planner-header">
+        <div class="image-wrapper" style="width: 140px; height: 140px; margin-bottom: 16px;">
+          <img src="assets/images/pug_success.png" alt="Happy celebrating pug puppy" class="pug-img">
+          <div class="heart-badge" aria-hidden="true">🎉</div>
+        </div>
+        <span class="subtitle-badge">YAYYY! I can't wait! 🥰</span>
+        <h2 class="main-title" style="font-size: 1.65rem;">Let's Plan Our Date 🗓️</h2>
+        <p class="sub-text" style="margin-bottom: 24px;">Pick your favorite date, time, and spot below!</p>
+      </div>
+
+      <!-- Date Planner Form -->
+      <form id="planner-form">
+
+        <!-- 1. SELECT DATE -->
+        <div class="form-group">
+          <label class="form-label" for="date-input">
+            <span>📅 Pick a Day</span>
+          </label>
+          <div id="date-chips" class="chips-grid">
+            <button type="button" class="chip active" data-value="friday">This Friday</button>
+            <button type="button" class="chip" data-value="saturday">This Saturday</button>
+            <button type="button" class="chip" data-value="next-week">Next Weekend</button>
+          </div>
+          <input type="date" id="date-input" class="custom-input" required>
+        </div>
+
+        <!-- 2. SELECT TIME -->
+        <div class="form-group">
+          <label class="form-label" for="time-input">
+            <span>⏰ Preferred Time</span>
+          </label>
+          <div id="time-chips" class="chips-grid">
+            <button type="button" class="chip active" data-value="7:00 PM">7:00 PM (Sunset)</button>
+            <button type="button" class="chip" data-value="8:30 PM">8:30 PM (Late Dinner)</button>
+            <button type="button" class="chip" data-value="1:30 PM">1:30 PM (Lunch)</button>
+          </div>
+          <input type="text" id="time-input" class="custom-input" value="7:00 PM" placeholder="e.g. 7:30 PM" required>
+        </div>
+
+        <!-- 3. SELECT CUISINE / SPOT -->
+        <div class="form-group">
+          <label class="form-label">
+            <span>🍽️ Where are we eating?</span>
+          </label>
+          <div id="cuisine-grid" class="options-grid">
+            <div class="option-card selected" data-title="🍝 Italian & Pasta">
+              <span class="option-icon">🍝</span>
+              <span class="option-title">Italian & Pasta</span>
+              <span class="option-desc">Candlelight & wine</span>
+            </div>
+            <div class="option-card" data-title="🍣 Fresh Sushi Bar">
+              <span class="option-icon">🍣</span>
+              <span class="option-title">Fresh Sushi</span>
+              <span class="option-desc">Rolls & cocktails</span>
+            </div>
+            <div class="option-card" data-title="🌮 Tacos & Drinks">
+              <span class="option-icon">🌮</span>
+              <span class="option-title">Tacos & Drinks</span>
+              <span class="option-desc">Fun & casual vibes</span>
+            </div>
+            <div class="option-card" data-title="☕ Cozy Cafe & Desserts">
+              <span class="option-icon">☕</span>
+              <span class="option-title">Cozy Cafe</span>
+              <span class="option-desc">Coffee & pastries</span>
+            </div>
+            <div class="option-card" data-title="🥩 Steakhouse Bistro">
+              <span class="option-icon">🥩</span>
+              <span class="option-title">Fancy Bistro</span>
+              <span class="option-desc">Chic & gourmet</span>
+            </div>
+            <div class="option-card" data-title="🕯️ Surprise Me!">
+              <span class="option-icon">✨</span>
+              <span class="option-title">Surprise Me!</span>
+              <span class="option-desc">Secret destination</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. SELECT VIBE / ACTIVITY -->
+        <div class="form-group">
+          <label class="form-label">
+            <span>✨ What's the vibe after?</span>
+          </label>
+          <div id="activity-grid" class="options-grid">
+            <div class="option-card selected" data-title="🎬 Romantic Movie Night">
+              <span class="option-icon">🎬</span>
+              <span class="option-title">Movie Night</span>
+              <span class="option-desc">Popcorn & cuddles</span>
+            </div>
+            <div class="option-card" data-title="🎨 Stargazing Walk">
+              <span class="option-icon">🌙</span>
+              <span class="option-title">Stargazing Walk</span>
+              <span class="option-desc">Late night stroll</span>
+            </div>
+            <div class="option-card" data-title="🍸 Cocktails & Music">
+              <span class="option-icon">🍸</span>
+              <span class="option-title">Live Drinks</span>
+              <span class="option-desc">Rooftop lounge</span>
+            </div>
+            <div class="option-card" data-title="🎳 Fun Arcade & Games">
+              <span class="option-icon">🎳</span>
+              <span class="option-title">Arcade Games</span>
+              <span class="option-desc">Playful competition</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. EXTRA NOTES -->
+        <div class="form-group">
+          <label class="form-label" for="notes-input">
+            <span>💌 Secret requests or favorite dessert?</span>
+          </label>
+          <input type="text" id="notes-input" class="custom-input" placeholder="e.g., Ice cream stop is mandatory! 🍦">
+        </div>
+
+        <!-- SUBMIT BUTTON -->
+        <button type="submit" class="btn-yes btn-submit">
+          Lock In Our Date! 🔒💖
+        </button>
+      </form>
+
+    </article>
+
+  </main>
+
+  <!-- TICKET SUMMARY MODAL -->
+  <div id="ticket-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ticket-heading">
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <h2 id="ticket-heading">🎟️ OFFICIAL DATE PASS</h2>
+        <p>VIP Reservation for Two</p>
+      </div>
+
+      <div class="ticket-divider"></div>
+
+      <div class="ticket-body">
+        <div class="ticket-row">
+          <span class="ticket-label">📅 Date</span>
+          <span id="ticket-date" class="ticket-value">Friday, Aug 21</span>
+        </div>
+        <div class="ticket-row">
+          <span class="ticket-label">⏰ Time</span>
+          <span id="ticket-time" class="ticket-value">7:00 PM</span>
+        </div>
+        <div class="ticket-row">
+          <span class="ticket-label">🍽️ Dining Spot</span>
+          <span id="ticket-cuisine" class="ticket-value">Italian & Pasta</span>
+        </div>
+        <div class="ticket-row">
+          <span class="ticket-label">✨ Vibe & Activity</span>
+          <span id="ticket-activity" class="ticket-value">Romantic Movie Night</span>
+        </div>
+        <div class="ticket-row">
+          <span class="ticket-label">💌 Note</span>
+          <span id="ticket-notes" class="ticket-value">Ice cream is mandatory!</span>
+        </div>
+      </div>
+
+      <div class="ticket-footer">
+        <button id="btn-share-ticket" class="btn-share" type="button">
+          <span>Copy Confirmation for iMessage/WhatsApp 💬</span>
+        </button>
+        <button id="btn-close-ticket" class="btn-close-ticket" type="button">
+          Close Ticket
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/confetti.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
